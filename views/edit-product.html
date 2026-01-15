@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ürün Düzenle</title>
+    <link rel="stylesheet" href="/css/layout.css">
+    <style>.form-control { width: 100%; padding: 10px; background: #050505; border: 1px solid #333; color: #fff; margin-bottom: 15px; }</style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">ADMİN PANELİ</div>
+        <nav class="navbar"><a href="/admin.html" class="nav-link">GERİ DÖN</a></nav>
+    </header>
+
+    <main class="container" style="max-width: 600px; padding-top: 100px;">
+        <div class="card" style="text-align: left; max-width: 100% !important;">
+            <h2 style="margin-bottom: 20px; color: yellow;">ÜRÜNÜ DÜZENLE</h2>
+            <form id="editForm" method="POST">
+                <label>Ürün Adı</label>
+                <input type="text" name="name" id="name" class="form-control" required>
+                
+                <label>Kategori</label>
+                <select name="category" id="category" class="form-control">
+                    <option value="mouse">Mouse</option>
+                    <option value="keyboard">Klavye</option>
+                    <option value="headset">Kulaklık</option>
+                    <option value="monitor">Monitör</option>
+                    <option value="other">Diğer</option>
+                </select>
+
+                <label>Fiyat</label>
+                <input type="number" name="price" id="price" class="form-control" required>
+                
+                <label>Resim URL</label>
+                <input type="text" name="image" id="image" class="form-control" required>
+                
+                <label>Açıklama</label>
+                <input type="text" name="description" id="description" class="form-control">
+                
+                <button type="submit" class="btn" style="width: 100%; color: yellow; border-color: yellow;">GÜNCELLEMEYİ KAYDET</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const id = new URLSearchParams(window.location.search).get('id');
+            // Formun POST edileceği adresi ayarla
+            document.getElementById('editForm').action = `/admin/update/${id}`;
+            
+            // Mevcut verileri çek ve kutulara doldur
+            const res = await fetch(`/api/products/${id}`);
+            const p = await res.json();
+            
+            document.getElementById('name').value = p.name;
+            document.getElementById('price').value = p.price;
+            document.getElementById('image').value = p.image;
+            document.getElementById('description').value = p.description;
+            document.getElementById('category').value = p.category;
+        });
+    </script>
+</body>
+</html>

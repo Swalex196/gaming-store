@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mağaza</title>
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>.product-img { width: 100%; height: 200px; object-fit: contain; background: #000; margin-bottom: 15px; }</style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo"><i class="fa-solid fa-gamepad"></i> GAMING STORE</div>
+        <nav class="navbar">
+            <a href="/" class="nav-link">ANASAYFA</a>
+            <a href="/products.html" class="nav-link active">MAĞAZA</a>
+            <a href="/about.html" class="nav-link">HAKKIMIZDA</a>
+            <a href="/contact.html" class="nav-link">İLETİŞİM</a>
+            <a href="/login.html" class="nav-link btn-login">GİRİŞ YAP</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 style="text-align: center; margin-bottom: 30px;">TÜM <span class="text-neon">EKİPMANLAR</span></h1>
+        <div style="text-align: center; margin-bottom: 30px;">
+            <button onclick="filterProducts('all')" class="btn btn-sm">TÜMÜ</button>
+            <button onclick="filterProducts('mouse')" class="btn btn-sm">MOUSE</button>
+            <button onclick="filterProducts('keyboard')" class="btn btn-sm">KLAVYE</button>
+            <button onclick="filterProducts('headset')" class="btn btn-sm">KULAKLIK</button>
+        </div>
+        <div class="card-grid" id="product-list"><p style="text-align:center; width:100%;">Yükleniyor...</p></div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => filterProducts('all'));
+        async function filterProducts(cat) {
+            const list = document.getElementById('product-list');
+            list.innerHTML = 'Yükleniyor...';
+            try {
+                const url = cat === 'all' ? '/api/products' : `/api/products?category=${cat}`;
+                const res = await fetch(url);
+                const data = await res.json();
+                list.innerHTML = '';
+                if(data.length === 0) list.innerHTML = '<p>Ürün yok.</p>';
+                data.forEach(p => {
+                    list.innerHTML += `
+                        <div class="card">
+                            <img src="${p.image}" class="product-img" onerror="this.src='https://via.placeholder.com/300'">
+                            <h3>${p.name}</h3>
+                            <p style="font-size:0.8rem; color:#666;">${p.category ? p.category.toUpperCase() : 'GENEL'}</p>
+                            <p>${p.description}</p>
+                            <div style="color:#39FF14; font-weight:bold; margin:10px 0;">${p.price} TL</div>
+                            <button class="btn btn-sm" style="width:100%;">SEPETE EKLE</button>
+                        </div>`;
+                });
+            } catch (e) { console.log(e); }
+        }
+    </script>
+</body>
+</html>

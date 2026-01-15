@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kayıt Ol</title>
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>.form-control { width: 100%; padding: 12px; background: #050505; border: 1px solid #333; color: #fff; margin-bottom: 15px; }</style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo"><i class="fa-solid fa-gamepad"></i> GAMING STORE</div>
+        <nav class="navbar">
+            <a href="/" class="nav-link">ANASAYFA</a>
+            <a href="/products.html" class="nav-link">MAĞAZA</a>
+            <a href="/about.html" class="nav-link">HAKKIMIZDA</a>
+            <a href="/contact.html" class="nav-link">İLETİŞİM</a>
+            <a href="/login.html" class="nav-link btn-login">GİRİŞ YAP</a>
+        </nav>
+    </header>
+
+    <main class="container" style="max-width: 400px; padding-top: 50px;">
+        <div class="card">
+            <h2>KAYIT OL</h2>
+            <form action="/register" method="POST" style="margin-top: 20px;">
+                <input type="text" name="username" class="form-control" placeholder="Kullanıcı Adı Seç" required>
+                <input type="password" name="password" class="form-control" placeholder="Şifre Seç" required>
+                <button type="submit" class="btn" style="width: 100%;">KAYIT OL</button>
+            </form>
+            <p style="margin-top: 15px; font-size: 0.9rem;">Zaten üye misin? <a href="/login.html" style="color: #39FF14;">Giriş Yap</a></p>
+        </div>
+    </main>
+</body>
+</html>

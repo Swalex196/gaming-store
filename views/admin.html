@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .form-control { width: 100%; padding: 12px; background: #050505; border: 1px solid #333; color: #fff; margin-bottom: 15px; }
+        .action-btn { margin: 0 5px; cursor: pointer; }
+        tr:hover { background-color: rgba(57, 255, 20, 0.05); }
+
+        /* KUTU GENİŞLİK AYARI (Ortalamak için önemli) */
+        .card {
+            max-width: 100% !important;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">ADMIN PANEL</div>
+        <nav class="navbar"><a href="/" class="nav-link">SİTEYE DÖN</a></nav>
+    </header>
+
+    <main class="container" style="max-width: 900px; margin: 0 auto; padding-top: 100px; padding-bottom: 50px;">
+        
+        <h1 style="text-align: center; margin-bottom: 40px; color: #fff;">YÖNETİM <span class="text-neon">MERKEZİ</span></h1>
+
+        <div class="card" style="text-align: left;">
+            <h2 style="margin-bottom: 20px; color: #39FF14; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                <i class="fa-solid fa-plus"></i> YENİ ÜRÜN EKLE
+            </h2>
+            <form action="/admin/add-product" method="POST">
+                <div style="display: flex; gap: 20px;">
+                    <div style="flex: 2;">
+                        <label>Ürün Adı</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Fiyat</label>
+                        <input type="number" name="price" class="form-control" required>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 20px;">
+                    <div style="flex: 1;">
+                        <label>Kategori</label>
+                        <select name="category" class="form-control" style="cursor: pointer;">
+                            <option value="mouse">Mouse</option>
+                            <option value="keyboard">Klavye</option>
+                            <option value="headset">Kulaklık</option>
+                            <option value="monitor">Monitör</option>
+                            <option value="other">Diğer</option>
+                        </select>
+                    </div>
+                    <div style="flex: 2;">
+                        <label>Resim URL</label>
+                        <input type="text" name="image" class="form-control" placeholder="https://..." required>
+                    </div>
+                </div>
+                <label>Açıklama</label>
+                <input type="text" name="description" class="form-control">
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">KAYDET</button>
+            </form>
+        </div>
+
+        <div class="card" style="text-align: left;">
+            <h3 style="color: #39FF14; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+                <i class="fa-solid fa-list"></i> MEVCUT ÜRÜNLER
+            </h3>
+            <table style="width: 100%; color: #fff; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 1px solid #333; color: #888;">
+                        <th style="padding: 15px; text-align: center; width: 80px;">Görsel</th>
+                        <th style="padding: 15px; text-align: left;">Ürün Adı</th>
+                        <th style="padding: 15px; text-align: left;">Kategori</th>
+                        <th style="padding: 15px; text-align: left;">Fiyat</th>
+                        <th style="padding: 15px; text-align: right;">İşlem</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-product-list">
+                    </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', loadAdminProducts);
+
+        async function loadAdminProducts() {
+            try {
+                const res = await fetch('/api/products');
+                const products = await res.json();
+                const tbody = document.getElementById('admin-product-list');
+                tbody.innerHTML = '';
+
+                products.forEach(p => {
+                    tbody.innerHTML += `
+                        <tr style="border-bottom: 1px solid #222; transition: 0.3s;">
+                            <td style="padding: 15px; text-align: center;">
+                                <img src="${p.image}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 6px;" onerror="this.src='https://via.placeholder.com/60'">
+                            </td>
+                            <td style="padding: 15px; font-weight: bold;">${p.name}</td>
+                            <td style="padding: 15px; color: #aaa; text-transform: uppercase;">${p.category || 'Genel'}</td>
+                            <td style="padding: 15px; color: #39FF14; font-weight: bold;">${p.price} TL</td>
+                            <td style="padding: 15px; text-align: right;">
+                                <a href="/edit-product.html?id=${p._id}" class="btn btn-sm action-btn" style="color: yellow; border: 1px solid yellow; text-decoration:none;">
+                                    <i class="fa-solid fa-pen"></i> DÜZENLE
+                                </a>
+                                <button onclick="deleteProduct('${p._id}')" class="btn btn-sm action-btn" style="color: red; border: 1px solid red; background:transparent;">
+                                    <i class="fa-solid fa-trash"></i> SİL
+                                </button>
+                            </td>
+                        </tr>`;
+                });
+            } catch (err) { console.error(err); }
+        }
+
+        async function deleteProduct(id) {
+            if(!confirm('Bu ürünü silmek istediğine emin misin?')) return;
+            const res = await fetch(`/admin/delete/${id}`, { method: 'DELETE' });
+            const data = await res.json();
+            if(data.success) { 
+                alert('Ürün silindi!'); 
+                loadAdminProducts(); 
+            } else {
+                alert('Hata oluştu.');
+            }
+        }
+    </script>
+</body>
+</html>
