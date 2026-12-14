@@ -1,5 +1,5 @@
 {
-  "name": "webfinalproje",
+  "name": "gaming-store",
   "version": "1.0.0",
   "description": "",
   "main": "server.js",
@@ -11,6 +11,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "dotenv": "^16.4.5",
     "express": "^5.2.1",
     "mongoose": "^9.1.2"
   },

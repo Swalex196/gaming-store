@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require('express');
 const path = require('path');
 const mongoose = require('mongoose');
@@ -14,8 +15,7 @@ const PORT = process.env.PORT || 3000;
 // ============================================================
 // ☁️ MONGODB ATLAS BAĞLANTISI
 // ============================================================
-// Şifren: sifre123 (Eğer değiştirdiysen burayı düzeltmeyi unutma)
-const dbURL = "mongodb+srv://akilliyusuf29:sifre123@swalex.st64u.mongodb.net/GamingStoreDB?retryWrites=true&w=majority&appName=swalex";
+const dbURL = process.env.MONGODB_URI;
 
 mongoose.connect(dbURL)
     .then(() => console.log('>> ☁️  MongoDB Atlas (Bulut) Bağlantısı BAŞARILI ☁️'))
